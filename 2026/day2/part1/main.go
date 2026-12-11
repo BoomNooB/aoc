@@ -22,7 +22,7 @@ func main() {
 
 	input := strings.Repeat(baseInput, len(b))
 
-	// log.Println("input is", input)
+	// log.Println(input)
 
 	counter := -1
 
@@ -30,20 +30,15 @@ func main() {
 		counter = counter + 6
 	}
 
-	for idx, v := range input {
+	for idx := 0; idx < len(input); idx++ {
 		counter++
-		if string(b[0]) == string(v) {
+		if string(b[0]) == string(input[idx]) {
 			if len(b) == 1 {
 				break
 			}
-			// log.Println("match, reset counter to 1, input", string(v))
-			input = input[idx:] + strings.Repeat(baseInput, idx)
-			// log.Println("input left ->", string(input))
+			input = input[idx+1:]
 			b = b[1:]
-			// log.Println("program left ->", string(b))
-
-			// log.Println("counter", counter)
-			// log.Println("===============")
+			idx = -1
 		}
 
 	}
